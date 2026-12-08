@@ -527,10 +527,58 @@ input[type=range] { width: 100%; accent-color: #2d9a65; cursor: pointer; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 3px; }
 
+/* ═══ Einleitung (einfache Sprache) ═══ */
+.intro {
+  background: #fff; border: 2px solid #d9eadf; border-radius: 18px;
+  margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.intro > summary {
+  list-style: none; cursor: pointer; padding: 16px 20px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 20px; font-weight: 800; color: #1c4f35; border-radius: 16px;
+}
+.intro > summary::-webkit-details-marker { display: none; }
+.intro-toggle {
+  margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 6px 14px; border-radius: 100px;
+  border: 2px solid #1c6b41; background: #fff; color: #1c6b41;
+  font-size: 15px; font-weight: 800;
+}
+.intro > summary:hover .intro-toggle { background: #eaf5ee; }
+.intro .intro-show { display: none; }
+.intro:not([open]) .intro-hide { display: none; }
+.intro:not([open]) .intro-show { display: inline; }
+.intro:not([open]) > summary { font-size: 17px; padding: 10px 16px; }
+.intro > summary:focus-visible, .intro-read:focus-visible {
+  outline: 3px solid #1c6b41; outline-offset: 3px;
+}
+.intro-body { padding: 0 20px 20px; font-size: 18px; line-height: 1.7; color: #1a1a1a; }
+.intro-body p { margin-bottom: 12px; }
+.intro-steps { list-style: none; display: grid; gap: 10px; margin: 6px 0 14px; }
+.intro-steps li {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #f5faf7; border-radius: 12px; padding: 10px 14px;
+}
+.intro-steps .intro-num {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: #1c6b41; color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.intro-read {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 8px 16px; border-radius: 12px; border: 2px solid #1c6b41;
+  background: #fff; color: #1c6b41; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.intro-read[aria-pressed="true"] { background: #1c6b41; color: #fff; }
+.intro-adults {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid #e8e4dc;
+  font-size: 15px; line-height: 1.6; color: #4a4540;
+}
+
 /* ═══ Print styles ═══ */
 @media print {
   body { background: #fff !important; }
-  .header, .layout, .status-bar, .correction-progress,
+  .intro, .header, .layout, .status-bar, .correction-progress,
   .export-bar, #validation-out, .syn-popover, .syl-legend,
   .humor-tag, .inline-edit-wrap, .modal-overlay, .variant-bar,
   .quiz-card, #confetti-canvas { display: none !important; }
@@ -564,6 +612,37 @@ input[type=range] { width: 100%; accent-color: #2d9a65; cursor: pointer; }
       <span class="settings-dot" id="settings-dot"></span>
     </button>
   </div>
+
+  <details class="intro" id="intro" open>
+    <summary><span id="intro-title"><span aria-hidden="true">👋</span> Hallo! So geht die App.</span>
+      <span class="intro-toggle">
+        <span class="intro-hide"><span class="intro-tlabel">Zuklappen</span> <span aria-hidden="true">▲</span></span>
+        <span class="intro-show"><span class="intro-tlabel">Anleitung zeigen</span> <span aria-hidden="true">▼</span></span>
+      </span></summary>
+    <div class="intro-body" id="intro-text">
+      <p>Diese App macht Texte zum Lesen. Sie macht jedes Mal einen neuen Text.
+         Im Text sind nur Laute, die du schon kennst.</p>
+      <ol class="intro-steps">
+        <li><span class="intro-num" aria-hidden="true">1</span>
+          <span>Tippe auf die Laute, die du schon kennst. Sie werden grün.</span></li>
+        <li><span class="intro-num" aria-hidden="true">2</span>
+          <span>Drücke auf den grünen Knopf „Text erstellen“. Warte kurz.</span></li>
+        <li><span class="intro-num" aria-hidden="true">3</span>
+          <span>Lies den Text. Die Silben haben zwei Farben: blau und orange. Das hilft dir beim Lesen.</span></li>
+        <li><span class="intro-num" aria-hidden="true">4</span>
+          <span>Unter dem Text kommt eine Frage. Tippe auf die richtige Antwort.
+                Ist sie richtig? Dann gibt es Konfetti!</span></li>
+      </ol>
+      <p>Ein Wort ist zu schwer? Ein Erwachsener kann auf das Wort tippen und es ändern.</p>
+      <button type="button" class="intro-read" id="intro-read" aria-pressed="false">
+        <span aria-hidden="true">🔊</span> <span id="intro-read-label">Vorlesen</span>
+      </button>
+      <p class="intro-adults"><strong>Für Erwachsene:</strong>
+        Die Texte schreibt eine KI (OpenAI). Dafür braucht die App einen eigenen API-Key, den Sie unter
+        „Einstellungen“ eintragen. Bitte lesen Sie neue Texte kurz gegen, bevor ein Kind damit übt.
+        Mit „Zuklappen“ lässt sich diese Anleitung ausblenden; die App merkt sich das.</p>
+    </div>
+  </details>
 
   <div class="layout">
     <div class="card" id="sound-card"><div class="card-title">Bekannte Laute</div></div>
@@ -2826,6 +2905,35 @@ buildHumorGrid();
 buildSoundCard();
 updateSelectedDisplay();
 updateHintCard();
+
+/* ── Einleitung: eingeklappt merken, Vorlesen ── */
+(function initIntro() {
+  const intro = document.getElementById("intro");
+  const INTRO_KEY = "lesetext_intro_closed";
+  try { if (localStorage.getItem(INTRO_KEY) === "1") intro.open = false; } catch { /* egal */ }
+  intro.addEventListener("toggle", () => {
+    try { localStorage.setItem(INTRO_KEY, intro.open ? "0" : "1"); } catch { /* egal */ }
+  });
+
+  const btn = document.getElementById("intro-read");
+  const label = document.getElementById("intro-read-label");
+  if (!("speechSynthesis" in window)) { btn.hidden = true; return; }
+  const setReading = on => { btn.setAttribute("aria-pressed", on); label.textContent = on ? "Stopp" : "Vorlesen"; };
+  btn.addEventListener("click", () => {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); setReading(false); return; }
+    // Nur der Kinder-Teil wird vorgelesen, nicht der Hinweis für Erwachsene
+    const parts = [document.getElementById("intro-title").textContent.replace(/[^\p{L}\p{N}\s.!?,„“"-]/gu, "")];
+    document.querySelectorAll("#intro-text > p:not(.intro-adults), #intro-text li > span:last-child")
+      .forEach(el => parts.push(el.textContent.replace(/\s+/g, " ").trim()));
+    const u = new SpeechSynthesisUtterance(parts.join(" "));
+    u.lang = "de-DE"; u.rate = 0.85;
+    const de = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de"));
+    if (de) u.voice = de;
+    u.onend = u.onerror = () => setReading(false);
+    setReading(true);
+    speechSynthesis.speak(u);
+  });
+})();
 </script>
 </body>
 </html>
